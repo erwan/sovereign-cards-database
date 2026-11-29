@@ -1,6 +1,3 @@
-import { loadDecks } from '$lib/decks-content.server';
+import { catalogLoaders } from '$lib/catalog.server';
 
-export async function load() {
-  const decks = await loadDecks();
-  return { decks };
-}
+export const load = catalogLoaders.home;

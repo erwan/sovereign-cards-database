@@ -29,25 +29,24 @@ npm run check    # svelte-check type checking
 ```
 src/
 ├── app.html
+├── theme.css             # Sovereign CSS custom property overrides (@layer tcg-catalog)
 ├── content/
-│   └── decks/          # One JSON file per faction (10 factions)
+│   └── decks/            # One JSON file per faction (10 factions)
 ├── lib/
-│   ├── components/     # Svelte components (CardList, FilterBar, CardLightbox, etc.)
-│   ├── decks-content.ts  # Data loader (import.meta.glob), sort/histogram helpers
-│   ├── schema.ts         # Zod schemas for CardEntry and Deck
-│   └── stores.ts         # viewPreference (localStorage), lightbox state
-├── routes/
-│   ├── +layout.svelte / +layout.ts   # prerender = true root layout
-│   ├── +page.server.ts / +page.svelte  # Home: faction grid
-│   ├── cards/
-│   │   └── +page.server.ts / +page.svelte  # All-cards filterable browser
-│   └── factions/[slug]/
-│       └── +page.server.ts / +page.svelte  # Faction detail with cost histogram
-└── styles/             # CSS files imported per page/component
+│   ├── catalog.ts        # Declarative catalog config via @erwan/tcg-catalog
+│   ├── catalog.server.ts # JSON loader (import.meta.glob) + createCatalogLoaders
+│   └── schema.ts         # Zod schemas for CardEntry and Deck
+└── routes/
+    ├── +layout.svelte / +layout.ts     # prerender = true + CatalogLayout
+    ├── +page.server.ts / +page.svelte  # HomePage (cover grid)
+    ├── cards/
+    │   └── +page.server.ts / +page.svelte  # AllCardsPage
+    └── factions/[slug]/
+        └── +page.server.ts / +page.svelte  # FactionPage
 
-static/               # Static assets including card images in static/cards/<slug>/
+static/                   # Static assets including card images in static/cards/<slug>/
 scripts/
-└── ocr_card_headers.py  # Python/Tesseract OCR to extract card metadata from images
+└── ocr_card_headers.py   # Python/Tesseract OCR to extract card metadata from images
 ```
 
 ## Data Model

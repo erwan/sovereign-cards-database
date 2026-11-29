@@ -1,14 +1,4 @@
-import { loadDecks } from '$lib/decks-content.server';
-import { error } from '@sveltejs/kit';
+import { catalogLoaders } from '$lib/catalog.server';
 
-export async function entries() {
-  const decks = await loadDecks();
-  return decks.map((d) => ({ slug: d.slug }));
-}
-
-export async function load({ params }) {
-  const decks = await loadDecks();
-  const deck = decks.find((d) => d.slug === params.slug);
-  if (!deck) error(404, 'Deck not found');
-  return { deck };
-}
+export const entries = catalogLoaders.factionEntries;
+export const load = catalogLoaders.faction;
