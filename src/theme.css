@@ -1,0 +1,53 @@
+:root {
+  --tcg-font-title: 'Lato', ui-sans-serif, system-ui, sans-serif;
+  --tcg-font-body: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --tcg-title-variant-caps: small-caps;
+  --tcg-title-letter-spacing: 0.08em;
+
+  --tcg-bg-base: #0b0d10;
+  --tcg-bg-elevated: #12151a;
+  --tcg-bg-surface: #1a1e26;
+  --tcg-text-primary: #e8e6e1;
+  --tcg-text-muted: #94908a;
+  --tcg-border-subtle: rgba(232, 230, 225, 0.1);
+  --tcg-border-strong: rgba(232, 230, 225, 0.16);
+  --tcg-accent: #c4a86a;
+  --tcg-accent-hover: #d4bc84;
+  --tcg-accent-glow: rgba(196, 168, 106, 0.06);
+  --tcg-cta-text: #ffffff;
+  --tcg-shadow-soft: 0 0 0 1px rgba(0, 0, 0, 0.35);
+
+  --tcg-max-width: 72rem;
+  --tcg-card-list-min: 14rem;
+  --tcg-card-gallery-min: 15rem;
+  --tcg-card-thumb-width: 5rem;
+  --tcg-histogram-bar-height: 6rem;
+
+  /* Sovereign circular cost badge styling */
+  --tcg-cost-bg: #5e4018;
+  --tcg-cost-border: #ffffff;
+  --tcg-cost-color: #ffffff;
+}
+
+.tcg-home-header h1 {
+  font-size: clamp(1.5rem, 2.5vw, 1.85rem);
+}
+
+.tcg-card-cost {
+  border-width: 2px;
+}
+
+.tcg-card-cost[data-cost-variant='reflex'] {
+  --tcg-cost-bg: #5a5c73;
+}
+
+.tcg-catalog[data-view='gallery'] .tcg-card-thumb {
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: none;
+}
+
+.tcg-lightbox-panel {
+  background: var(--tcg-bg-elevated);
+  border-color: var(--tcg-border-strong);
+  border-radius: 0.5rem;
+}

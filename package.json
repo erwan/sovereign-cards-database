@@ -6,9 +6,10 @@
     "dev": "vite dev",
     "build": "vite build",
     "preview": "vite preview",
-    "check": "svelte-check --tsconfig ./tsconfig.json"
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
   },
   "dependencies": {
+    "@erwan/tcg-catalog": "git+https://github.com/erwan/tcg-catalog.git",
     "@fontsource/lato": "^5.2.7",
     "@sveltejs/kit": "^2.0.0",
     "svelte": "^5.0.0",
